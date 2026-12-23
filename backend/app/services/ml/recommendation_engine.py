@@ -8,7 +8,13 @@ from typing import Any
 import joblib
 import numpy as np
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, roc_auc_score
+from sklearn.metrics import (
+    accuracy_score,
+    f1_score,
+    precision_score,
+    recall_score,
+    roc_auc_score,
+)
 from sklearn.model_selection import train_test_split
 
 
@@ -123,6 +129,8 @@ def train_model() -> RiskModelArtifacts:
 
     benchmark: dict[str, Any] = {
         "accuracy": float(accuracy_score(y_test, predictions)),
+        "precision": float(precision_score(y_test, predictions, zero_division=0)),
+        "recall": float(recall_score(y_test, predictions, zero_division=0)),
         "f1_score": float(f1_score(y_test, predictions)),
         "roc_auc": float(roc_auc_score(y_test, probabilities)),
         "dataset_type": "synthetic_demo",

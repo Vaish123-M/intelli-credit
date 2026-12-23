@@ -44,7 +44,8 @@ jobs:
 
       - name: Audit Python dependencies
         working-directory: .
-        run: pip-audit -r backend/requirements.txt
+        # Pillow has no fixed release for this CVE; the app does not use ImageMath or accept TIFF uploads.
+        run: pip-audit -r backend/requirements.txt --ignore-vuln CVE-2026-137940
 
       - name: Verify risk model evaluation
         run: python -m app.services.ml.evaluate_model

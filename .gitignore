@@ -49,6 +49,7 @@ backend/uploads/*.csv
 backend/uploads/*.xlsx
 backend/downloads/*.pdf
 backend/downloads/*.csv
+samples/generated_cam_report.pdf
 
 # OS / Editor
 .DS_Store

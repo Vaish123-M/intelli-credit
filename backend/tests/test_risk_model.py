@@ -1,6 +1,19 @@
 from __future__ import annotations
 
+from app.services.ml.evaluate_model import evaluate_model
 from app.services.ml.recommendation_engine import MODEL_ARTIFACTS, build_credit_recommendation
+
+
+def test_model_evaluation_reports_metrics_on_the_holdout_split() -> None:
+    metrics = evaluate_model()
+
+    assert metrics["dataset_type"] == "synthetic_demo"
+    assert metrics["dataset_size"] == 19
+    assert metrics["test_set_size"] == 7
+    assert metrics["precision"] == 1.0
+    assert metrics["recall"] == 0.75
+    assert metrics["f1_score"] == MODEL_ARTIFACTS.benchmark["f1_score"]
+    assert metrics["roc_auc"] == MODEL_ARTIFACTS.benchmark["roc_auc"]
 
 
 def test_trained_risk_model_exposes_benchmark_metadata() -> None:

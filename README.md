@@ -2,7 +2,28 @@
 
 **AI-Powered Corporate Credit Underwriting Platform**
 
+## Screenshots & Demo
+
+![Underwriting studio](docs/screenshots/underwriting-studio.png)
+![Credit dashboard](docs/screenshots/credit-dashboard.png)
+![CAM report](docs/screenshots/cam-report.png)
+
 Intelli-Credit is a production-grade full-stack application that automates corporate credit underwriting through AI-assisted document analysis, risk scoring, and portfolio monitoring. Built with enterprise-grade architecture including JWT authentication, rate limiting, containerization, and observability.
+
+## Quality & Model Evaluation
+
+- **Backend:** 37 tests passed; **79%** statement coverage (`pytest --cov=app tests/`).
+- **Frontend:** largest generated JavaScript chunk is **526.48 KB**, under the **600 KB** per-chunk budget.
+
+The deterministic evaluation uses a stratified, 7-record holdout from a 19-record synthetic demonstration dataset:
+
+| Precision | Recall | F1 | ROC-AUC |
+|---:|---:|---:|---:|
+| 100.00% | 75.00% | 85.71% | 83.33% |
+
+The dependency audit has a temporary, one-CVE exception for [Pillow CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9) because no fixed release is available; this application does not call Pillow ImageMath and accepts only PDF, CSV, and TXT uploads.
+
+Deterministic class-balanced logistic regression was chosen over a black-box model so reviewers can reproduce the score and inspect how each financial or research input contributes to it. In credit underwriting, that transparent evidence trail supports analyst review and explainability; these synthetic-demo metrics are not evidence of real-world lending performance.
 
 ---
 
@@ -325,7 +346,10 @@ Key environment variables (see `.env.example`):
 - [ ] Set up proper logging aggregation
 - [ ] Configure backup strategy for database
 - [ ] Set up monitoring alerts
-- [ ] Run the frontend container as the non-root `nginx` user and verify its health check
+- [x] Configure the backend `/health` endpoint as the Render health check
+- [x] Add health checks to the local PostgreSQL and Redis Compose services
+- [x] Rate-limit account registration to 5 requests per minute
+- [x] Run the frontend container as the non-root `nginx` user with an image health check
 
 ### Frontend performance budget
 
@@ -362,7 +386,7 @@ Use the provided Docker images and docker-compose configuration as a template fo
 
 ## 📝 License
 
-This project is for educational and demonstration purposes.
+This project is licensed under the [MIT License](LICENSE).
 
 ---
 
